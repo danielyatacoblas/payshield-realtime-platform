@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: payshield-realtime-platform
+  datasource:
+    url: ${PAYSHIELD_DB_URL:jdbc:postgresql://localhost:5440/payshield}
+    username: ${PAYSHIELD_DB_USER:payshield}
+    password: ${PAYSHIELD_DB_PASSWORD:payshield}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      enable-auto-commit: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+    streams:
+      application-id: payshield-risk-v1
+      properties:
+        processing.guarantee: exactly_once_v2
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+
+server:
+  port: ${PAYSHIELD_PORT:8090}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+payshield:
+  outbox:
+    enabled: ${PAYSHIELD_OUTBOX_ENABLED:true}
+    interval-ms: ${PAYSHIELD_OUTBOX_INTERVAL_MS:500}
