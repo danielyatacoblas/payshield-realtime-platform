@@ -1,0 +1,9 @@
+flowchart LR
+    U[React Risk Console] --> API[Spring Boot REST API]
+    API --> T[Transfer Domain]
+    T --> R[Risk Rules]
+    T --> L[Ledger Service]
+    T --> K[(Kafka Events)]
+    R --> DB[(PostgreSQL)]
+    L --> DB
+    K --> O[Audit and Observability]

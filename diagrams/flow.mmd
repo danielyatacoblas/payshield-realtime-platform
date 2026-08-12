@@ -1,0 +1,9 @@
+flowchart LR
+    A[Submit transfer] --> B[Idempotency check]
+    B --> C[Validate accounts]
+    C --> D[Evaluate risk]
+    D --> E{Decision}
+    E -->|approve| F[Post ledger entries]
+    E -->|review| G[Manual review queue]
+    E -->|reject| H[Reject transfer]
+    F --> I[Publish transfer event]
