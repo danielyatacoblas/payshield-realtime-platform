@@ -1,5 +1,34 @@
 # PayShield Realtime Platform
 
+## Objetivo del proyecto
+
+Demostrar transferencias financieras auditables con ledger de doble entrada,
+decisiones de riesgo en tiempo real y procesamiento idempotente sobre Java 21,
+Spring Boot y Kafka Streams. La consola React expone señales, conciliación y
+operaciones retenidas sin utilizar datos financieros reales.
+
+## Evidencia visual
+
+![Consola de riesgo PayShield](docs/screenshots/dashboard-desktop.png)
+
+| Arquitectura | Flujo funcional | GitFlow |
+|---|---|---|
+| ![Arquitectura](diagrams/rendered/architecture.svg) | ![Flujo](diagrams/rendered/flow.svg) | ![GitFlow](diagrams/rendered/gitflow.svg) |
+
+Disponible también la [vista móvil](docs/screenshots/dashboard-mobile.png).
+
+## Consola web
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+La consola usa `http://localhost:5174` y Vite enruta la API hacia
+`http://localhost:8090`. Identifica expresamente el modo demostración cuando
+el backend está apagado.
+
 Java 21 and Spring Boot 4 platform for double-entry transfers and real-time
 risk decisions with Kafka Streams.
 
