@@ -14,7 +14,7 @@ decisiones de riesgo en streaming sin perder idempotencia.</i></p>
   <img src="https://img.shields.io/badge/Kafka_Streams-riesgo-231F20?logo=apachekafka&logoColor=white" alt="Kafka Streams">
   <img src="https://img.shields.io/badge/PostgreSQL-ledger-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19">
-  <img src="https://img.shields.io/badge/pruebas-3_aprobadas-2EAD33" alt="3 pruebas">
+  <img src="https://img.shields.io/badge/pruebas-4_aprobadas-2EAD33" alt="4 pruebas">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="MIT"></a>
 </p>
 
@@ -66,11 +66,18 @@ Abrir `http://localhost:5174`. La UI muestra datos sintéticos y marca
 
 ## Capturas
 
-| Escritorio | Móvil |
-|---|---|
-| <img src="docs/screenshots/dashboard-desktop.png" alt="PayShield escritorio" width="620"> | <img src="docs/screenshots/dashboard-mobile.png" alt="PayShield móvil" width="230"> |
-
+Cada pantalla se captura desde el mismo build en los temas claro y oscuro.
 Todas las cuentas, importes y señales visibles son ficticias.
+
+| Pantalla | Claro | Oscuro |
+|---|---|---|
+| Risk overview | ![Risk overview claro](docs/screenshots/01-risk-overview-light.png) | ![Risk overview oscuro](docs/screenshots/01-risk-overview-dark.png) |
+| Transferencias | ![Transferencias claro](docs/screenshots/02-transferencias-light.png) | ![Transferencias oscuro](docs/screenshots/02-transferencias-dark.png) |
+| Ledger | ![Ledger claro](docs/screenshots/03-ledger-light.png) | ![Ledger oscuro](docs/screenshots/03-ledger-dark.png) |
+| Aprobaciones | ![Aprobaciones claro](docs/screenshots/04-aprobaciones-light.png) | ![Aprobaciones oscuro](docs/screenshots/04-aprobaciones-dark.png) |
+| Conciliación | ![Conciliación claro](docs/screenshots/05-conciliacion-light.png) | ![Conciliación oscuro](docs/screenshots/05-conciliacion-dark.png) |
+
+<p align="center"><img src="docs/screenshots/dashboard-mobile.png" alt="PayShield móvil" width="230"></p>
 
 ---
 
@@ -173,18 +180,21 @@ cd frontend && npm ci && npm test && npm run build
 
 ## Flujo de trabajo con Git
 
+Este diagrama reproduce el historial real hasta `v0.3.0`: ramas de trabajo,
+merges `--no-ff`, hotfix, releases, tags y merges de retorno.
+
 <p align="center">
   <img src="diagrams/rendered/gitflow.svg" alt="GitFlow PayShield" width="760">
 </p>
 
 | Rama | Uso |
 |---|---|
-| `main` | Releases etiquetadas |
-| `develop` | Integración |
-| `feature/*` | Capacidades nuevas |
-| `docs/*` | Documentación y evidencia |
-| `fix/*` / `hotfix/*` | Correcciones |
-| `release/*` | Estabilización |
+| `main` | Releases etiquetadas y demostrables |
+| `develop` | Integración y CI antes de publicar |
+| `feature/*` | Capacidades nuevas; luego `merge --no-ff` |
+| `docs/*` | Documentación, diagramas y capturas |
+| `fix/*` / `hotfix/*` | Correcciones normales o urgentes |
+| `release/*` | Estabilización, tag y merge de retorno |
 
 El historial usa merges `--no-ff`, tags y Conventional Commits.
 
